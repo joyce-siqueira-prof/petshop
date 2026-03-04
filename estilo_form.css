@@ -1,0 +1,240 @@
+/* =========================
+   Reset básico
+========================= */
+* {
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+/* =========================
+   Corpo da página
+========================= */
+body {
+    margin: 0;
+    background-color: #f4f6f7;
+}
+
+/* =========================
+   Cabeçalho
+========================= */
+header {
+    background-color: #2c3e50;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+nav a {
+    color: #f1c40f;
+    text-decoration: none;
+    margin: 0 10px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+/* =========================
+   Formulário
+========================= */
+form {
+    background-color: white;
+    width: 60%;
+    margin: 30px auto;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+
+    /* USABILIDADE:
+       melhora leitura */
+    line-height: 1.6;
+}
+
+/* =========================
+   Fieldset e legend
+========================= */
+fieldset {
+    border: 2px solid #2c3e50;
+    padding: 15px;
+}
+
+legend {
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+/* =========================
+   Labels
+========================= */
+label {
+    font-weight: bold;
+}
+
+/* =========================
+   /* USABILIDADE:   
+INDICAÇÃO DE OBRIGATORIEDADE
+========================= */
+.obrigatorio {
+    color: #d40000;
+    font-weight: bold;
+}
+
+/* =========================
+   Inputs por atributo
+========================= */
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="number"],
+input[type="date"],
+select,
+textarea {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+   /* USABILIDADE:
+/* Foco no campo */
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #2c3e50;
+    outline: none;
+    background-color: #ecf0f1;
+}
+
+/* =========================
+   Radio e checkbox
+========================= */
+input[type="radio"],
+input[type="checkbox"] {
+    margin-right: 5px;
+}
+
+/* =========================
+   Botões
+========================= */
+input[type="submit"],
+input[type="reset"] {
+    background-color: #2c3e50;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    margin-top: 10px;
+    cursor: pointer;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+input[type="submit"]:hover,
+input[type="reset"]:hover {
+    background-color: #1a252f;
+}
+
+
+/* =========================
+   USABILIDADE - MELHORIA DE CONTRASTE
+
+   Exemplo de contraste ruim
+========================= */
+input[type="button"] {
+    background-color: #d6a315;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    margin-top: 10px;
+    cursor: pointer;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+input[type="button"]:hover {
+    background-color: #eee18d;
+}
+
+
+
+/* =========================
+   USABILIDADE - MELHORIA DE CONTRASTE
+
+   Cores mais fortes para melhorar leitura
+========================= */
+
+input[type="button"] {
+    background-color: #b8860b; /* tom mais escuro */
+    color: #939822; /* contraste forte */
+}
+
+input[type="button"]:hover {
+    background-color: #8b6508; /* hover mais escuro */
+}
+
+/* =========================
+   Rodapé
+========================= */
+footer {
+    text-align: center;
+    padding: 15px;
+    background-color: #2c3e50;
+    color: white;
+}
+
+/* =========================
+   RESPONSIVIDADE
+   Este bloco será ativado apenas
+   quando a tela tiver até 768px.
+   Ou seja, tablets e celulares.
+========================= */
+
+@media (max-width: 768px) {  
+    /* Aplica as regras abaixo apenas se a largura da tela for menor ou igual a 768px.
+    768px é um valor comum usado como ponto de adaptação para tablets, mas o número pode variar conforme o projeto.*/
+
+    form {
+        width: 90%; 
+        /* O formulário passa a ocupar 90% da largura da tela.
+           Isso evita que fique pequeno demais no celular. */
+
+        padding: 15px;
+        /* Reduz o espaçamento interno para aproveitar melhor
+           o espaço da tela pequena. */
+    }
+
+    nav a {
+        display: block;
+        /* Cada link do menu vira um bloco.
+           Isso faz com que fiquem empilhados
+           verticalmente em vez de lado a lado. */
+
+        margin: 5px 0;
+        /* Adiciona espaçamento vertical entre os links,
+           facilitando o clique com o dedo. */
+    }
+
+    input[type="submit"],
+    input[type="reset"],
+    input[type="button"] {
+        width: 100%;
+        /* Os botões passam a ocupar toda a largura disponível.
+           Isso melhora a usabilidade em telas touch,
+           tornando mais fácil clicar com o dedo. */
+    }
+
+    fieldset {
+        padding: 10px;
+        /* Reduz o espaçamento interno para
+           manter o conteúdo proporcional em telas pequenas. */
+    }
+
+    header {
+        padding: 15px;
+        /* Diminui o espaçamento do cabeçalho,
+           evitando que ele ocupe muito espaço vertical
+           no celular. */
+    }
+
+}

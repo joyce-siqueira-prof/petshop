@@ -1,0 +1,172 @@
+/* =========================
+   Reset básico
+========================= */
+* {
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+/* =========================
+   Corpo da página
+========================= */
+body {
+    margin: 0;
+    background-color: #f4f6f7;
+}
+
+/* =========================
+   TABELA DE PRODUTOS
+========================= */
+
+.tabela-produtos {
+    width: 80%;
+    /* A tabela ocupa 80% da largura da página */
+
+    margin: 30px auto;
+    /* Centraliza a tabela horizontalmente */
+
+    border-collapse: collapse;
+    /* Remove espaços entre as bordas das células */
+
+    background-color: white;
+    /* Fundo branco para melhor contraste */
+
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    /* Sombra leve para destacar visualmente */
+}
+
+
+/* =========================
+   CAPTION (TÍTULO DA TABELA)
+========================= */
+
+.tabela-produtos caption {
+    font-size: 1.3em;
+    /* Aumenta tamanho do título */
+
+    font-weight: bold;
+
+    padding: 10px;
+
+    color: #2c3e50;
+}
+
+
+/* =========================
+   CABEÇALHO (THEAD)
+========================= */
+
+.tabela-produtos thead {
+    background-color: #2c3e50;
+    /* Cor escura para destaque */
+
+    color: white;
+    /* Texto branco para alto contraste */
+}
+
+.tabela-produtos th {
+    padding: 12px;
+    text-align: left;
+    border: 1px solid #ddd;
+}
+
+
+/* =========================
+   CORPO DA TABELA
+========================= */
+
+.tabela-produtos td {
+    padding: 10px;
+    border: 1px solid #ddd;
+}
+
+
+/* Linhas alternadas (melhora leitura - usabilidade) */
+.tabela-produtos tbody tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+
+/* Efeito ao passar o mouse */
+.tabela-produtos tbody tr:hover {
+    background-color: #e6f2ff;
+    /* Ajuda o usuário a localizar a linha */
+}
+
+
+/* =========================
+   RODAPÉ (TFOOT)
+========================= */
+
+.tabela-produtos tfoot {
+    background-color: #ecf0f1;
+    font-style: italic;
+}
+
+.tabela-produtos tfoot td {
+    text-align: center;
+    padding: 10px;
+}
+
+
+/* =========================
+   Cabeçalho
+========================= */
+header {
+    background-color: #2c3e50;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+nav a {
+    color: #f1c40f;
+    text-decoration: none;
+    margin: 0 10px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+/* =========================
+   Rodapé
+========================= */
+footer {
+    text-align: center;
+    padding: 15px;
+    background-color: #2c3e50;
+    color: white;
+}
+
+/* =========================
+   RESPONSIVIDADE
+   Este bloco será ativado apenas
+   quando a tela tiver até 768px.
+   Ou seja, tablets e celulares.
+========================= */
+
+@media (max-width: 768px) {  
+    /* Aplica as regras abaixo apenas se a largura da tela for menor ou igual a 768px.
+    768px é um valor comum usado como ponto de adaptação para tablets, mas o número pode variar conforme o projeto.*/
+    
+    nav a {
+        display: block;
+        /* Cada link do menu vira um bloco.
+           Isso faz com que fiquem empilhados
+           verticalmente em vez de lado a lado. */
+
+        margin: 5px 0;
+        /* Adiciona espaçamento vertical entre os links,
+           facilitando o clique com o dedo. */
+    }
+
+    header {
+        padding: 15px;
+        /* Diminui o espaçamento do cabeçalho,
+           evitando que ele ocupe muito espaço vertical
+           no celular. */
+    }
+
+}

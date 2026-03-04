@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pt-BR"> <!-- ROBUSTO (WCAG 3.1.1):
+                        Definir o idioma da página ajuda leitores de tela
+                        a interpretar corretamente a pronúncia -->
+
+<head>
+    <meta charset="UTF-8">
+    <title>Contato - Pet Shop Amigo Fiel</title>
+
+    <!-- Ligação com CSS externo -->
+    <link rel="stylesheet" href="css/estilo_form.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Contato - Pet Shop Amigo Fiel 🐾</h1>
+
+        <!-- PERCEPTÍVEL (WCAG 1.1.1 - Texto alternativo):
+             Imagem com descrição alternativa.
+             Usuários de leitor de tela conseguem entender o conteúdo. -->
+        <img src="img/logo-petshop.png"
+             alt="Logo do Pet Shop Amigo Fiel com desenho de um cachorro e um gato"
+             width="150">
+
+        <nav>
+            <!-- OPERÁVEL (WCAG 2.1.1 - Teclado):
+                 Links naturalmente acessíveis por TAB -->
+            <a href="index.html">Início</a> |
+            <a href="produtos_css_externo.html">Tabela de preços</a> |
+            <a href="contato_css-js_externo.html">Contato</a>
+        </nav>
+
+        <p>
+            Preencha o formulário abaixo para falar conosco.
+            <br>
+            <small>Campos marcados com * são obrigatórios.</small>
+        </p>
+
+        <hr>
+    </header>
+
+    <form action="enviar.php" method="post">
+
+        <fieldset>
+            <legend>Dados do Cliente</legend>
+
+            <!-- COMPREENSÍVEL (WCAG 3.3.2 - Rótulos ou instruções):
+                 Label associado corretamente ao input via for/id -->
+            <label for="nome">
+                Nome completo <span class="obrigatorio">*</span>
+            </label><br>
+
+            <input type="text"
+                   id="nome"
+                   name="nome"
+                   placeholder="Digite seu nome completo"
+                   required
+                   aria-required="true">
+                   <!-- ROBUSTO:
+                        aria-required reforça para tecnologias assistivas
+                        que o campo é obrigatório -->
+
+            <br><br>
+
+            <!-- OPERÁVEL (WCAG 2.4.7 - Foco visível):
+                 Botão acessível por teclado automaticamente -->
+            <input type="button"
+                   value="Mostrar Nome"
+                   onclick="mostrarNome()">
+
+            <p id="nomeCliente"
+               aria-live="polite">
+               <!-- PERCEPTÍVEL:
+                    aria-live permite que leitores de tela
+                    anunciem mudanças feitas via JavaScript -->
+            </p>
+
+            <!-- WCAG - PERCEPTÍVEL (4.1.3 Status Messages)
+
+         aria-live é um atributo ARIA que informa aos leitores de tela
+         que o conteúdo dessa área pode mudar dinamicamente
+         (por exemplo, após uma ação em JavaScript).
+
+         Quando o texto dentro deste elemento for alterado,
+         o leitor de tela anunciará automaticamente a mudança
+         para o usuário com deficiência visual.
+
+         O valor "polite" significa que a leitura será feita
+         quando o leitor de tela estiver em momento apropriado,
+         sem interromper o que já está sendo lido.
+
+         O valor "assertive" significa que o leitor de tela deve 
+         interromper imediatamente o que estiver lendo para anunciar 
+         a nova mensagem.
+
+         Isso é importante para mensagens de validação,
+         confirmação ou resultado de cálculos.
+    -->
+
+            <label for="email">
+                E-mail <span class="obrigatorio">*</span>
+            </label><br>
+
+            <input type="email"
+                   id="email"
+                   name="email"
+                   placeholder="exemplo@email.com"
+                   onblur="mostrarEmail()"
+                   required
+                   aria-required="true">
+
+            <br><br>
+
+            <!-- PERCEPTÍVEL (WCAG 4.1.3 - Status de mensagens):
+                 aria-live informa alterações dinâmicas -->
+            <p id="emailCliente" aria-live="polite"></p>
+
+            <label for="telefone">
+                Telefone <span class="obrigatorio">*</span>
+            </label><br>
+
+            <input type="tel"
+                   id="telefone"
+                   name="telefone"
+                   placeholder="(00) 00000-0000"
+                   pattern="[0-9() -]{10,15}"
+                   required
+                   aria-required="true">
+
+            <br><br>
+
+            <label for="idade">Idade</label><br>
+
+            <input type="number"
+                   id="idade"
+                   name="idade"
+                   min="12"
+                   max="100">
+
+            <br><br>
+
+            <input type="button"
+                   value="Calcular Desconto"
+                   onclick="calcularDesconto()">
+
+            <!-- PERCEPTÍVEL:
+                 aria-live anuncia o desconto calculado -->
+            <p id="descontoCliente" aria-live="polite"></p>
+
+            <label for="nascimento">Data de nascimento</label><br>
+            <input type="date"
+                   id="nascimento"
+                   name="nascimento">
+
+            <br><br>
+
+        </fieldset>
+
+        <br>
+
+        <fieldset>
+            <legend>Informações do Pet</legend>
+
+            <p>Tipo de animal:</p>
+
+            <!-- COMPREENSÍVEL:
+                 Uso correto de radio com mesmo name
+                 garante agrupamento lógico -->
+            <input type="radio" id="cao" name="animal" value="cao">
+            <label for="cao">Cão</label>
+
+            <input type="radio" id="gato" name="animal" value="gato">
+            <label for="gato">Gato</label>
+
+            <input type="radio" id="outro" name="animal" value="outro">
+            <label for="outro">Outro</label>
+
+            <br><br>
+
+            <label for="porte">Porte do animal:</label><br>
+
+            <select id="porte" name="porte">
+                <option value="">Selecione</option>
+                <option value="pequeno">Pequeno</option>
+                <option value="medio">Médio</option>
+                <option value="grande">Grande</option>
+            </select>
+
+        </fieldset>
+
+        <br>
+
+        <fieldset>
+            <legend>Mensagem</legend>
+
+            <label for="mensagem">
+                Digite sua mensagem <span class="obrigatorio">*</span>
+            </label><br>
+
+            <textarea id="mensagem"
+                      name="mensagem"
+                      rows="5"
+                      placeholder="Escreva aqui sua dúvida ou solicitação..."
+                      required
+                      aria-required="true"></textarea>
+
+        </fieldset>
+
+        <br>
+
+        <input type="submit" value="Enviar formulário">
+        <input type="reset" value="Limpar campos">
+
+    </form>
+
+    <footer>
+        <hr>
+        <p>Pet Shop Amigo Fiel - Atendimento ao cliente</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+
+</body>
+</html>

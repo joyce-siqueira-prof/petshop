@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Tabela de Preços - PetShop</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f9f9f9;
+        }
+
+        header {
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        nav a {
+            color: #f1c40f;
+            text-decoration: none;
+            margin: 0 10px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        section {
+            padding: 30px;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 70%;
+            margin: auto;
+            background-color: white;
+        }
+
+        caption {
+            font-size: 20px;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        th, td {
+            border: 1px solid #333;
+            padding: 10px;
+            text-align: center;
+        }
+
+        thead {
+            background-color: #ecf0f1;
+        }
+
+        tfoot {
+            background-color: #ecf0f1;
+            font-style: italic;
+        }
+
+        footer {
+            text-align: center;
+            background-color: #2c3e50;
+            color: white;
+            padding: 15px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Tabela de Preços 🐶</h1>
+
+    <nav>
+        <a href="index.html">Início</a>
+        <a href="produtos.html">Tabela de preços</a>
+        <a href="contato.html">Contato</a>
+    </nav>
+</header>
+
+<section>
+
+    <table>
+
+        <caption>Produtos mais vendidos</caption>
+
+        <thead>
+            <tr>
+                <th scope="col">Produto</th>
+                <th scope="col">Peso</th>
+                <th scope="col">Preço</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr>
+                <td rowspan="2">Ração Premium</td>
+                <td>10kg</td>
+                <td>R$ 120,00</td>
+            </tr>
+            <tr>
+                <td>20kg</td>
+                <td>R$ 220,00</td>
+            </tr>
+
+            <tr>
+                <td>Areia para gatos</td>
+                <td>4kg</td>
+                <td>R$ 35,00</td>
+            </tr>
+
+            <tr>
+                <td>Brinquedo mordedor</td>
+                <td>—</td>
+                <td>R$ 18,00</td>
+            </tr>
+        </tbody>
+
+        <tfoot>
+            <tr>
+                <td colspan="3">
+                    Valores sujeitos a alteração
+                </td>
+            </tr>
+        </tfoot>
+
+    </table>
+
+</section>
+
+<footer>
+    <p>&copy; 2026 PetShop Amigo Fiel</p>
+</footer>
+
+</body>
+</html>

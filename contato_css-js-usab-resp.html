@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Contato - Pet Shop Amigo Fiel</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 
+    width=device-width → faz a largura da página acompanhar a largura da tela do dispositivo.
+    initial-scale=1.0 → define o nível de zoom inicial. 
+     -->
+
+    <!-- Ligação com CSS externo  -->
+    <link rel="stylesheet" href="css/estilo_form.css">
+   
+
+</head>
+
+<body>
+
+    <header>
+        <h1>Contato - Pet Shop Amigo Fiel 🐾</h1>
+
+        <!-- Imagem ilustrativa da marca -->
+        <img src="img/logo-petshop.png"
+             alt="Logo do Pet Shop Amigo Fiel"
+             width="150">
+
+        <nav>
+            <!-- Navegação simples e organizada -->
+            <a href="index.html">Início</a> |
+            <a href="produtos_css_externo.html">Tabela de preços</a> |
+            <a href="contato_css-js_externo.html">Contato</a>
+        </nav>
+
+<!-- informação clara, de campos obrigatórios -->
+        <p>
+            Preencha o formulário abaixo para falar conosco.
+            <br>
+            <small>Campos marcados com * são obrigatórios.</small>
+        </p>
+
+        <hr>
+    </header>
+
+    <form action="enviar.php" method="post">
+
+        <fieldset>
+            <legend>Dados do Cliente</legend>
+
+            <!-- Label associado ao input melhora organização e clareza -->
+            <label for="nome">
+                Nome completo <span class="obrigatorio">*</span>
+            </label><br>
+
+            <!-- required garante validação básica no envio -->
+            <!-- placeholder orienta o usuário -->
+            <input type="text"
+                   id="nome"
+                   name="nome"
+                   placeholder="Digite seu nome completo"
+                   required>
+
+            <br><br>
+
+            <!-- Botão para interação via JavaScript -->
+            <input type="button"
+                   value="Mostrar Nome"
+                   onclick="mostrarNome()">
+
+            <p id="nomeCliente"></p>
+
+            <label for="email">
+                E-mail <span class="obrigatorio">*</span>
+            </label><br>
+
+            <!-- type="email" ativa validação automática de formato -->
+            <input type="email"
+                   id="email"
+                   name="email"
+                   placeholder="exemplo@email.com"
+                   onblur="mostrarEmail()"
+                   required>
+
+            <br><br>
+
+            <p id="emailCliente"></p>
+
+            <label for="telefone">
+                Telefone <span class="obrigatorio">*</span>
+            </label><br>
+
+            <!-- pattern ajuda a validar formato básico -->
+            <input type="tel"
+                   id="telefone"
+                   name="telefone"
+                   placeholder="(00) 00000-0000"
+                   pattern="[0-9() -]{10,15}"
+                   required>
+
+            <br><br>
+
+            <label for="idade">Idade</label><br>
+
+            <!-- min e max evitam valores fora do intervalo esperado -->
+            <input type="number"
+                   id="idade"
+                   name="idade"
+                   min="12"
+                   max="100">
+
+            <br><br>
+
+            <input type="button"
+                   value="Calcular Desconto"
+                   onclick="calcularDesconto()">
+
+            <p id="descontoCliente"></p>
+
+            <label for="nascimento">Data de nascimento</label><br>
+            <input type="date"
+                   id="nascimento"
+                   name="nascimento">
+
+            <br><br>
+
+        </fieldset>
+
+        <br>
+
+        <fieldset>
+            <legend>Informações do Pet</legend>
+
+            <p>Tipo de animal:</p>
+
+            <!-- Radios com mesmo name garantem seleção única -->
+            <input type="radio" id="cao" name="animal" value="cao">
+            <label for="cao">Cão</label>
+
+            <input type="radio" id="gato" name="animal" value="gato">
+            <label for="gato">Gato</label>
+
+            <input type="radio" id="outro" name="animal" value="outro">
+            <label for="outro">Outro</label>
+
+            <br><br>
+
+            <label for="porte">Porte do animal:</label><br>
+
+            <!-- Select organiza opções de forma compacta -->
+            <select id="porte" name="porte">
+                <option value="">Selecione</option>
+                <option value="pequeno">Pequeno</option>
+                <option value="medio">Médio</option>
+                <option value="grande">Grande</option>
+            </select>
+
+        </fieldset>
+
+        <br>
+
+        <fieldset>
+            <legend>Mensagem</legend>
+
+            <label for="mensagem">
+                Digite sua mensagem <span class="obrigatorio">*</span>
+            </label><br>
+
+            <!-- textarea permite textos maiores -->
+            <textarea id="mensagem"
+                      name="mensagem"
+                      rows="5"
+                      placeholder="Escreva aqui sua dúvida ou solicitação..."
+                      required></textarea>
+
+        </fieldset>
+
+        <br>
+
+        <!-- Botões padrão de envio e limpeza -->
+        <input type="submit" value="Enviar formulário">
+        <input type="reset" value="Limpar campos">
+
+    </form>
+
+    <footer>
+        <hr>
+        <p>Pet Shop Amigo Fiel - Atendimento ao cliente</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+
+</body>
+</html>
